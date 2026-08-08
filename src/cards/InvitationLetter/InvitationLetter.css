@@ -1,0 +1,301 @@
+/* =========================================================
+   INVITATION LETTER — envelope + letter section
+   Tách riêng từ file CSS chung, dùng cho InvitationLetter.tsx
+   ========================================================= */
+
+.invitation-section {
+  display: grid;
+  justify-items: center;
+  gap: 44px;
+  padding: clamp(40px, 6vh, 80px) 24px;
+  overflow: visible;
+}
+
+/* Ghi đè class global "section-pad" (nếu có) đang ép section này
+   cao full 100vh + canh giữa kiểu space-between khiến khoảng cách
+   giữa tiêu đề và phong bì bị giãn ra rất lớn. Dùng #id để tăng
+   độ ưu tiên, đảm bảo override được dù global css load sau. */
+#invitation.invitation-section {
+  min-height: auto;
+  height: auto;
+  align-content: start;
+}
+
+.invitation-section .section-heading {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+/* Vùng chứa phong bì: dành riêng khoảng trống bên dưới tiêu đề,
+   để thư mở ra không cần tràn ngược lên trên đè chữ */
+.envelope {
+  position: relative;
+  z-index: 2;
+  width: min(460px, 92vw);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  perspective: 1400px;
+
+  height: auto;
+
+  /* Chừa khoảng trống khi tự cuộn lên (scrollIntoView) để không bị
+     header/thanh cố định (nếu có) che mất phần trên phong bì */
+  scroll-margin-top: 90px;
+
+  transition:
+    height 0.6s ease,
+    margin-top 0.6s ease;
+}
+
+.envelope-back,
+.envelope-front,
+.envelope-flap {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.envelope-back {
+  top: 0;
+  height: 280px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(150deg, #fff6e2 0%, #fbe4b8 60%, #f6d59a 100%);
+  border: 3px solid rgba(7, 61, 102, 0.85);
+  border-bottom: 0;
+  box-shadow: inset 0 -16px 22px -16px rgba(184, 132, 42, 0.4);
+  z-index: 1;
+  overflow: hidden;
+}
+
+.envelope-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: radial-gradient(rgba(7, 61, 102, 0.07) 1px, transparent 1px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+.envelope-front {
+  bottom: 0;
+  height: 160px;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(165deg, #ffeecb 0%, #f6cd90 100%);
+  border: 3px solid rgba(7, 61, 102, 0.85);
+  border-top: 0;
+  box-shadow: inset 0 10px 14px -10px rgba(150, 100, 30, 0.35);
+  z-index: 3;
+  clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+  top: 0;
+  height: 160px;
+  background: linear-gradient(165deg, #ffe6ad 0%, #f0be71 100%);
+  border: 3px solid rgba(7, 61, 102, 0.85);
+  border-bottom: 0;
+  clip-path: polygon(0 0, 50% 78%, 100% 0);
+  transform-origin: top center;
+  z-index: 4;
+  backface-visibility: hidden;
+  box-shadow: 0 4px 10px rgba(150, 100, 30, 0.22);
+  transition: transform 0.5s ease;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 5;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #e2645a 0%, #c0392b 55%, #8f271c 100%);
+  border: 2px solid #7a1f16;
+  box-shadow:
+    0 3px 6px rgba(122, 31, 22, 0.4),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.25),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Thư: nằm bên trong phong bì, khi mở thì trượt XUỐNG lộ ra,
+   không dùng top âm để tránh tràn lên đè tiêu đề.
+   Canh giữa bằng left:0/right:0/margin-inline:auto — luôn chính xác
+   100%, không phụ thuộc phần trăm tự thân như translate(-50%) từng dùng. */
+.letter {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  transform: scale(0.94);
+  transform-origin: center top;
+  width: 92%;
+  min-height: 260px;
+  padding: 26px 22px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fffdf6 0%, #fff7e6 100%);
+  border: 2px solid #e4d6b4;
+  box-shadow: 0 10px 24px rgba(7, 61, 102, 0.18);
+  text-align: left;
+  color: #315e7b;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s ease, opacity 0.4s ease, top 0.45s ease;
+}
+
+.letter small {
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  color: #126da7;
+}
+
+.letter h3 {
+  margin: 10px 0 12px;
+  color: #073d66;
+  font-family: var(--font-shantell), cursive;
+  font-weight: 700;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.01em;
+}
+
+.letter p {
+  line-height: 1.7;
+  margin: 0 0 10px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.letter-date {
+  font-weight: 700;
+  color: #ef6b73;
+}
+
+/* Khối thông tin lễ tốt nghiệp — dùng trong <div className="letter-info"> */
+.letter-info {
+  margin: 16px 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border-left: 4px solid var(--blue);
+  background: linear-gradient(120deg, rgba(105, 200, 236, 0.14), rgba(255, 249, 233, 0.5));
+}
+
+.letter-info strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #073d66;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.letter-info p {
+  margin: 0 0 8px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.letter-info p:last-child {
+  margin-bottom: 0;
+}
+
+.signature {
+  display: block;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(7, 61, 102, 0.2);
+  color: var(--ink);
+  font-family: var(--font-shantell), cursive;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(20px, 2.6vw, 26px);
+  text-align: right;
+}
+
+.open-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -34px;
+  z-index: 2;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #126da7;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* --- Trạng thái mở: phong bì cao lên, thư trượt xuống lộ ra,
+       nắp thư lật ngược ra sau, không đụng vào heading phía trên --- */
+.envelope.open {
+  margin-top: 40px;
+  padding-bottom: 700px;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+  opacity: 0;
+}
+
+.envelope.open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -20px);
+  pointer-events: none;
+}
+
+.envelope.open .envelope-back {
+  height: 280px;
+}
+
+.envelope.open .envelope-front {
+  z-index: 3;
+}
+
+/* Giấy thư cao tự nhiên theo nội dung, không giới hạn max-height
+   nên không hiện thanh cuộn nữa */
+.envelope.open .letter {
+  top: 70px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+
+  width: min(700px, 92vw);
+  height: auto;
+  min-height: 0;
+  max-height: none;
+
+  padding: 34px 36px;
+  box-sizing: border-box;
+
+  overflow: visible;
+
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 5;
+
+  transform: scale(1);
+}
+
+.envelope.open .open-hint {
+  bottom: 5px;
+}
+
+@media (max-width: 480px) {
+  .envelope {
+    width: 92vw;
+  }
+}

@@ -1,0 +1,202 @@
+/* =========================================================
+   ENDING SECTION — lời cảm ơn kết thúc trang
+   ========================================================= */
+
+.ending-section {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  min-height: 100svh;
+  padding: clamp(40px, 8vh, 100px) 24px;
+
+  overflow: hidden;
+  text-align: center;
+}
+
+.ending-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background: linear-gradient(160deg, #0c4d7a 0%, #1f7fb0 45%, #3aa8d8 100%);
+}
+
+/* Lớp phủ tối để chữ trắng phía trên luôn đọc rõ, dù sau này
+   ảnh nền sáng hay tối cũng không lo mất tương phản */
+.ending-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(7, 26, 46, 0.35) 0%,
+    rgba(7, 26, 46, 0.65) 60%,
+    rgba(7, 26, 46, 0.8) 100%
+  );
+}
+
+.ending-copy {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  max-width: 640px;
+}
+
+.ending-copy h2 {
+  margin: 0;
+
+  color: #ffffff;
+  font-family: var(--font-shantell), cursive;
+  font-weight: 700;
+  font-size: clamp(28px, 4.2vw, 46px);
+  line-height: 1.25;
+
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.ending-copy p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(14px, 1.6vw, 18px);
+  line-height: 1.6;
+}
+
+.ending-signature {
+  margin-top: 6px;
+
+  color: var(--gold);
+  font-family: var(--font-shantell), cursive;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(22px, 2.8vw, 30px);
+}
+
+.ending-copy button {
+  margin-top: 18px;
+  padding: 13px 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ending-copy button:hover {
+  transform: translateY(-3px);
+
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.ending-copy button:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   FLYING CAPS — icon 🎓 bay lơ lửng trang trí
+   ========================================================= */
+
+.flying-caps {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  pointer-events: none;
+}
+
+.flying-caps i {
+  position: absolute;
+  bottom: -60px;
+
+  font-size: clamp(22px, 3vw, 34px);
+  font-style: normal;
+
+  opacity: 0;
+
+  animation: capFloat 9s ease-in infinite;
+}
+
+.flying-caps i:nth-child(1) {
+  left: 12%;
+  animation-delay: 0s;
+}
+
+.flying-caps i:nth-child(2) {
+  left: 32%;
+  font-size: clamp(16px, 2vw, 24px);
+  animation-delay: -3s;
+  animation-duration: 11s;
+}
+
+.flying-caps i:nth-child(3) {
+  right: 18%;
+  animation-delay: -6s;
+  animation-duration: 10s;
+}
+
+.flying-caps i:nth-child(4) {
+  right: 34%;
+  font-size: clamp(14px, 1.6vw, 20px);
+  color: var(--gold);
+  animation-delay: -1.5s;
+  animation-duration: 7.5s;
+}
+
+@keyframes capFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(-6deg);
+  }
+
+  12% {
+    opacity: 0.85;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-115svh) rotate(10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flying-caps i {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .ending-copy {
+    gap: 12px;
+  }
+
+  .ending-copy button {
+    width: 100%;
+  }
+}

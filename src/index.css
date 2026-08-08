@@ -1,0 +1,1976 @@
+@import url("https://fonts.googleapis.com/css2?family=Agbalumo&family=Shantell+Sans:ital,wght@0,600;0,700;1,600&display=swap");
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+:root {
+  --ink: #073d66;
+  --cream: #fff8e9;
+  --gold: #ffc928;
+  --blue: #69c8ec;
+  --font-agbalumo: "Agbalumo";
+  --font-shantell: "Shantell Sans";
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  color: var(--ink);
+  background: #88dcf1;
+  font-family: var(--font-shantell), cursive;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+
+  min-height: 100svh;
+
+  padding:
+    92px
+    clamp(24px, 6vw, 96px)
+    38px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      #bff5f1 0%,
+      #7ed7ee 48%,
+      #60b4e6 100%
+    );
+}
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+
+  opacity: 0.35;
+
+  background-image:
+    radial-gradient(
+      #ffffff 1px,
+      transparent 1px
+    );
+
+  background-size: 28px 28px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      #000000,
+      transparent 72%
+    );
+}
+
+/* =========================================================
+   BACKGROUND ORBS
+   ========================================================= */
+
+.sky-orb {
+  position: absolute;
+  z-index: -1;
+
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 50%;
+
+  filter: blur(2px);
+}
+
+.orb-one {
+  top: -260px;
+  left: -250px;
+
+  width: 560px;
+  height: 560px;
+
+  box-shadow:
+    0 0 0 60px rgba(255, 255, 255, 0.07),
+    0 0 0 130px rgba(255, 255, 255, 0.045);
+}
+
+.orb-two {
+  right: -180px;
+  bottom: -230px;
+
+  width: 420px;
+  height: 420px;
+
+  box-shadow:
+    0 0 0 65px rgba(255, 255, 255, 0.07);
+}
+
+/* =========================================================
+   BACKGROUND CLOUDS
+   ========================================================= */
+
+.cloud {
+  position: absolute;
+  z-index: -1;
+
+  width: 260px;
+  height: 78px;
+
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.72);
+
+  filter: blur(0.2px);
+
+  animation:
+    cloudFloat 8s
+    ease-in-out infinite alternate;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+
+  position: absolute;
+
+  border-radius: 50%;
+
+  background: inherit;
+}
+
+.cloud::before {
+  bottom: 18px;
+  left: 38px;
+
+  width: 110px;
+  height: 110px;
+}
+
+.cloud::after {
+  right: 26px;
+  bottom: 8px;
+
+  width: 142px;
+  height: 142px;
+}
+
+.cloud-one {
+  bottom: 10%;
+  left: -80px;
+
+  transform: scale(1.25);
+}
+
+.cloud-two {
+  top: 20%;
+  right: -85px;
+
+  transform: scale(0.78);
+
+  animation-delay: -3s;
+}
+
+.cloud-three {
+  top: -50px;
+  left: 38%;
+
+  opacity: 0.55;
+
+  transform: scale(0.56);
+
+  animation-delay: -6s;
+}
+
+@keyframes cloudFloat {
+  to {
+    translate: 22px -10px;
+  }
+}
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+
+.topbar {
+  position: absolute;
+  z-index: 10;
+
+  inset:
+    26px
+    clamp(24px, 6vw, 96px)
+    auto;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: rgba(7, 61, 102, 0.7);
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mini-date {
+  visibility: hidden;
+}
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.hero-copy {
+  z-index: 2;
+
+  align-self: center;
+
+  max-width: 720px;
+
+  transform: translateY(-34px);
+}
+
+/* =========================================================
+   MORPHING TITLE
+   ========================================================= */
+
+.stage {
+  position: relative;
+
+  width: min(100%, 640px);
+  height: clamp(72px, 8vw, 120px);
+
+  text-align: left;
+
+  filter: url("#threshold") blur(0.3px);
+}
+
+.stage span {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+
+  color: #ffffff;
+
+  font-family: var(--font-agbalumo), cursive;
+  font-size: clamp(38px, 5.4vw, 80px);
+  line-height: 0.95;
+
+  text-shadow:
+    0 4px 0 rgba(36, 118, 172, 0.16);
+
+  white-space: nowrap;
+
+  will-change: filter, opacity;
+}
+
+.stage #textB {
+  color: #fff7cf;
+}
+
+/* =========================================================
+   NAME
+   ========================================================= */
+
+.name-stack {
+  position: relative;
+
+  height: clamp(100px, 11vw, 155px);
+
+  margin-top: -2px;
+}
+
+.name-stack h1 {
+  position: absolute;
+  inset: 0;
+
+  margin: 0;
+
+  font-family: var(--font-shantell), cursive;
+  font-size: clamp(45px, 6vw, 88px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+
+  white-space: nowrap;
+}
+
+.name-outline {
+  color: #ffffff;
+
+  -webkit-text-stroke:
+    clamp(8px, 0.8vw, 13px)
+    #ffffff;
+
+  paint-order: stroke fill;
+
+  filter:
+    drop-shadow(
+      0 8px 0 rgba(25, 111, 165, 0.16)
+    );
+}
+
+.name-gold {
+  color: transparent;
+
+  background:
+    linear-gradient(
+      110deg,
+      #9b5e00 0%,
+      #ffe97a 22%,
+      #f6b60d 45%,
+      #fff4a0 62%,
+      #b66c00 88%
+    );
+
+  background-size: 180% auto;
+  background-clip: text;
+
+  -webkit-background-clip: text;
+  -webkit-text-stroke: 1px #a76b00;
+
+  animation: goldShine 4s linear infinite;
+}
+
+@keyframes goldShine {
+  to {
+    background-position: 180% center;
+  }
+}
+
+/* =========================================================
+   COUNTDOWN FRAME
+   ========================================================= */
+
+.countdown-card {
+  position: relative;
+
+  width: min(660px, 100%);
+  min-height: 145px;
+
+  margin: 16px 0 25px;
+  padding: 38px 22px 20px;
+
+  border: 4px solid rgba(255, 255, 255, 0.94);
+  border-radius: 32px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(221, 252, 253, 0.52),
+      rgba(173, 228, 241, 0.42)
+    );
+
+  box-shadow:
+    0 0 0 3px rgba(18, 109, 167, 0.16),
+    inset 0 4px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -8px 0 rgba(18, 109, 167, 0.06),
+    0 20px 42px rgba(18, 88, 136, 0.15);
+
+  backdrop-filter: blur(12px);
+}
+
+/* Không còn góc vàng */
+
+.countdown-card::before,
+.countdown-card::after {
+  display: none;
+}
+
+/* =========================================================
+   MODE BUTTON
+   ========================================================= */
+
+.mode-toggle {
+  position: absolute;
+  z-index: 20;
+
+  top: -20px;
+  right: 18px;
+
+  padding: 10px 17px;
+
+  border: 3px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      180deg,
+      #248bc4,
+      #116ba7
+    );
+
+  box-shadow:
+    0 6px 0 #095888,
+    0 11px 18px rgba(7, 61, 102, 0.18);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.mode-toggle:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 9px 0 #095888,
+    0 15px 22px rgba(7, 61, 102, 0.22);
+}
+
+.mode-toggle:active {
+  transform: translateY(3px);
+
+  box-shadow:
+    0 3px 0 #095888;
+}
+
+/* =========================================================
+   CLOUD COUNTDOWN
+   Dùng SVG .time-cloud trong Hero.tsx
+   ========================================================= */
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.time-item {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-content: center;
+
+  min-height: 94px;
+
+  text-align: center;
+
+  transition:
+    transform 0.25s ease;
+}
+
+.time-item:hover {
+  transform:
+    translateY(-5px)
+    rotate(-1deg);
+}
+
+.time-item:nth-child(even):hover {
+  transform:
+    translateY(-5px)
+    rotate(1deg);
+}
+
+.time-cloud {
+  position: absolute;
+  z-index: -1;
+
+  top: 50%;
+  left: 50%;
+
+  width: 116%;
+  height: auto;
+
+  overflow: visible;
+
+  transform:
+    translate(-50%, -50%);
+
+  filter:
+    drop-shadow(
+      0 8px 7px
+      rgba(25, 103, 153, 0.13)
+    );
+}
+
+.time-cloud-shadow {
+  fill: rgba(53, 142, 184, 0.13);
+
+  transform: translateY(5px);
+}
+
+.time-cloud-shape {
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.time-cloud-highlight {
+  fill: rgba(255, 255, 255, 0.64);
+}
+
+.time-item strong {
+  position: relative;
+  z-index: 2;
+
+  display: block;
+
+  color: #1269ba;
+
+  font-family:
+    var(--font-agbalumo),
+    cursive;
+
+  font-size:
+    clamp(31px, 4vw, 47px);
+
+  line-height: 0.88;
+
+  text-shadow:
+    0 2px 0 #ffffff,
+    0 4px 7px rgba(18, 105, 186, 0.12);
+}
+
+.time-item span {
+  position: relative;
+  z-index: 2;
+
+  display: block;
+
+  margin-top: 7px;
+
+  color: #1262a9;
+
+  font-family:
+    var(--font-agbalumo),
+    cursive;
+
+  font-size:
+    clamp(11px, 1.4vw, 17px);
+
+  line-height: 1;
+
+  text-shadow:
+    0 1px 0 #ffffff;
+}
+
+/* =========================================================
+   GAME PROGRESS
+   ========================================================= */
+
+.countdown-card.is-progress {
+  padding:
+    35px 20px
+    17px;
+}
+
+
+
+/* =========================================================
+   SPEECH BUBBLE
+   ========================================================= */
+
+.speech {
+  position: absolute;
+  z-index: 30;
+
+  top: 10px;
+  left: 15%;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 9px 14px 10px;
+
+  border: 3px solid #172536;
+
+  border-radius:
+    50% 48% 46% 52% /
+    54% 52% 48% 46%;
+
+  color: #172536;
+  background: #fffdf3;
+
+  box-shadow:
+    4px 5px 0 #ffcf54;
+
+  font-size: 11px;
+
+  transform: rotate(-2deg);
+
+  animation:
+    speechPop 3.8s
+    ease-in-out infinite;
+}
+
+.speech::before {
+  content: "";
+
+  position: absolute;
+
+  bottom: -13px;
+  left: 22px;
+
+  width: 19px;
+  height: 19px;
+
+  border-right: 3px solid #172536;
+  border-bottom: 3px solid #172536;
+
+  background: #fffdf3;
+
+  transform:
+    rotate(42deg)
+    skew(10deg);
+}
+
+.speech::after {
+  content: "‼";
+
+  position: absolute;
+
+  top: -22px;
+  right: -23px;
+
+  color: #f05c54;
+
+  font:
+    900 24px
+    var(--font-shantell);
+
+  transform: rotate(14deg);
+}
+
+.speech-action {
+  color: #f05c54;
+
+  font-weight: 900;
+}
+
+.speech strong {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes speechPop {
+  45%,
+  55% {
+    transform:
+      translateY(-5px)
+      rotate(1deg)
+      scale(1.04);
+  }
+}
+
+/* =========================================================
+   GAME PANEL
+   ========================================================= */
+
+.game-progress {
+  width: 100%;
+}
+
+.game-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  margin-bottom: 8px;
+
+  color: #0d578a;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.game-progress-header strong {
+  padding: 4px 9px;
+
+  border-radius: 999px;
+
+  color: #ffffff;
+  background: #176fa9;
+
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+/* =========================================================
+   GAME TRACK
+   ========================================================= */
+
+.game-track {
+  position: relative;
+  isolation: isolate;
+
+  height: 100px;
+
+  overflow: hidden;
+
+  border: 4px solid #ffffff;
+  border-radius: 25px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #dff8ff 0%,
+      #bee9f4 62%,
+      #9bd6e8 100%
+    );
+
+  box-shadow:
+    inset 0 0 0 3px rgba(15, 103, 157, 0.12),
+    inset 0 -12px 0 rgba(17, 105, 158, 0.08),
+    0 9px 0 rgba(14, 96, 149, 0.14);
+}
+
+/* Nền thanh load */
+
+.game-track::before {
+  content: "";
+
+  position: absolute;
+  z-index: 1;
+
+  right: 14px;
+  bottom: 13px;
+  left: 14px;
+
+  height: 21px;
+
+  border: 3px solid rgba(10, 83, 130, 0.16);
+  border-radius: 999px;
+
+  background:
+    rgba(42, 128, 171, 0.18);
+
+  box-shadow:
+    inset 0 3px 5px rgba(7, 61, 102, 0.1);
+}
+
+/* =========================================================
+   PROGRESS FILL
+   ========================================================= */
+
+.progress-fill {
+  position: absolute;
+  z-index: 3;
+
+  bottom: 16px;
+  left: 17px;
+
+  max-width:
+    calc(100% - 34px);
+
+  height: 15px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #fd82ba 0%,
+      #ff9ec6 34%,
+      #ffd05b 68%,
+      #fff092 100%
+    );
+
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.42),
+    0 0 12px rgba(255, 155, 194, 0.42);
+
+  transition:
+    width 1.25s
+    cubic-bezier(
+      0.22,
+      0.85,
+      0.25,
+      1
+    );
+}
+
+.progress-shine {
+  position: absolute;
+
+  top: -5px;
+  bottom: -5px;
+
+  width: 42px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  animation:
+    progressShine 2.2s
+    linear infinite;
+}
+
+@keyframes progressShine {
+  from {
+    left: -55px;
+  }
+
+  to {
+    left: calc(100% + 55px);
+  }
+}
+
+/* =========================================================
+   CHECKPOINT TICKS
+   ========================================================= */
+
+.game-ticks {
+  position: absolute;
+  z-index: 4;
+
+  right: 17px;
+  bottom: 20px;
+  left: 17px;
+
+  display: flex;
+  justify-content: space-between;
+
+  pointer-events: none;
+}
+
+.game-ticks i {
+  width: 2px;
+  height: 7px;
+
+  border-radius: 99px;
+
+  background:
+    rgba(255, 255, 255, 0.68);
+}
+
+/* =========================================================
+   STUDENT CHARACTER
+   Luôn nằm bên trong game-track
+   ========================================================= */
+
+.student-runner {
+  position: absolute;
+  z-index: 8;
+
+  bottom: 7px;
+
+  width: 100px;
+  height: 88px;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  transition:
+    left 1.25s
+    cubic-bezier(
+      0.22,
+      0.85,
+      0.25,
+      1
+    );
+
+  will-change: left;
+}
+
+.student-push {
+  width: 116%;
+  height: 116%;
+
+  max-width: none;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  transform:
+    translate(-8%, -3%);
+
+  filter:
+    drop-shadow(
+      0 4px 3px
+      rgba(7, 61, 102, 0.2)
+    );
+
+  animation:
+    studentGameBounce 1.1s
+    ease-in-out infinite alternate;
+}
+
+@keyframes studentGameBounce {
+  to {
+    transform:
+      translate(-8%, -6%)
+      rotate(1deg);
+  }
+}
+
+/* =========================================================
+   FINISH FLAG
+   ========================================================= */
+
+.finish-line {
+  position: absolute;
+  z-index: 7;
+
+  right: 4px;
+  bottom: 7px;
+
+  display: grid;
+  place-items: center;
+
+  width: 45px;
+  height: 73px;
+
+  font-size: 27px;
+
+  filter:
+    drop-shadow(
+      0 3px 2px
+      rgba(7, 61, 102, 0.18)
+    );
+}
+
+.finish-line span {
+  animation:
+    finishFlag 1.4s
+    ease-in-out infinite alternate;
+}
+
+@keyframes finishFlag {
+  to {
+    transform:
+      rotate(8deg)
+      translateY(-3px);
+  }
+}
+
+/* =========================================================
+   GAME PARTICLES
+   ========================================================= */
+
+.game-particles i {
+  position: absolute;
+  z-index: 5;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  opacity: 0;
+
+  animation:
+    gameParticle 2.2s
+    ease-in-out infinite;
+}
+
+.game-particles i:nth-child(1) {
+  top: 18px;
+  left: 18%;
+
+  animation-delay: 0s;
+}
+
+.game-particles i:nth-child(2) {
+  top: 29px;
+  left: 47%;
+
+  width: 4px;
+  height: 4px;
+
+  animation-delay: -0.7s;
+}
+
+.game-particles i:nth-child(3) {
+  top: 16px;
+  left: 72%;
+
+  animation-delay: -1.4s;
+}
+
+@keyframes gameParticle {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(9px)
+      scale(0.5);
+  }
+
+  45% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translateY(-16px)
+      scale(1.2);
+  }
+}
+
+/* =========================================================
+   PROGRESS FOOTER
+   ========================================================= */
+
+.game-progress-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+
+  margin-top: 13px;
+
+  color: rgba(7, 61, 102, 0.6);
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.game-progress-footer strong {
+  color: #1269a7;
+
+  text-align: right;
+}
+
+.game-progress-footer small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #dc6e75;
+
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+/* =========================================================
+   INVITATION BUTTON
+   ========================================================= */
+
+.invite-button {
+  padding: 13px 19px;
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+
+  color: var(--ink);
+  background: #ffffff;
+
+  box-shadow:
+    0 7px 0 #3c9fcf;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.invite-button:hover {
+  transform:
+    translateY(-4px)
+    rotate(-1deg);
+
+  box-shadow:
+    0 11px 0 #3c9fcf;
+}
+
+.invite-button span {
+  margin-left: 12px;
+}
+
+.coming-soon {
+  display: inline-block;
+
+  margin-left: 15px;
+  padding: 9px 12px;
+
+  border-radius: 12px;
+
+  background: #fff7cf;
+
+  font-size: 11px;
+
+  animation:
+    noteIn 0.25s ease both;
+}
+
+@keyframes noteIn {
+  from {
+    opacity: 0;
+
+    transform: translateY(6px);
+  }
+}
+
+/* =========================================================
+   PORTRAIT
+   ========================================================= */
+
+.portrait-shell {
+  position: relative;
+  z-index: 1;
+
+  justify-self: center;
+
+  width: min(42vw, 570px);
+  aspect-ratio: 1 / 1.1;
+
+  filter:
+    drop-shadow(
+      0 28px 28px
+      rgba(7, 61, 102, 0.16)
+    );
+
+  animation:
+    portraitFloat 5s
+    ease-in-out infinite alternate;
+}
+
+.portrait-shell img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 28%;
+
+  clip-path: url("#portraitBlob");
+}
+
+.portrait-halo {
+  position: absolute;
+  z-index: -1;
+
+  inset: 5%;
+
+  border-radius:
+    49% 51% 46% 54% /
+    55% 45% 55% 45%;
+
+  background:
+    rgba(255, 255, 255, 0.42);
+
+  box-shadow:
+    0 0 0 14px
+    rgba(255, 255, 255, 0.15);
+
+  transform:
+    rotate(9deg)
+    scale(1.08);
+}
+
+@keyframes portraitFloat {
+  to {
+    transform:
+      translateY(-10px)
+      rotate(0.8deg);
+  }
+}
+
+.portrait-star {
+  position: absolute;
+
+  color: #ffffff;
+
+  font-size: 38px;
+
+  animation:
+    starPulse 2.4s
+    ease-in-out infinite alternate;
+}
+
+.star-one {
+  top: 17%;
+  left: 3%;
+}
+
+.star-two {
+  right: 2%;
+  bottom: 22%;
+
+  animation-delay: -1s;
+}
+
+@keyframes starPulse {
+  to {
+    opacity: 0.5;
+
+    transform:
+      rotate(40deg)
+      scale(1.25);
+  }
+}
+
+/* =========================================================
+   DATE DROP
+   ========================================================= */
+
+.date-drop {
+  position: absolute;
+  z-index: 8;
+
+  inset:
+    0
+    clamp(12px, 2.5vw, 42px)
+    auto
+    auto;
+
+  width: max-content;
+
+  translate: none !important;
+  transform: none !important;
+
+  transform-origin: top;
+}
+
+.date-character {
+  position: absolute;
+  z-index: 2;
+
+  top: 0;
+  right: 50px;
+
+  width: 94px;
+  height: 94px;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(
+      0 4px 3px
+      rgba(7, 61, 102, 0.16)
+    );
+
+  animation:
+    panicPull 7.8s
+    ease 1s 1 both;
+}
+
+.date-rope {
+  display: block;
+
+  width: 4px;
+  height: 54px;
+
+  margin: 0px auto -3px;
+
+  border-radius: 4px;
+
+  background:
+    repeating-linear-gradient(
+      #70492b 0 5px,
+      #f5c86d 5px 9px
+    );
+
+  transform-origin: top;
+
+  transition:
+    height 0.18s
+    ease-out;
+
+  animation:
+    ropeStretch 7.8s
+    cubic-bezier(
+      0.2,
+      0.82,
+      0.25,
+      1
+    )
+    1s 1 both;
+}
+
+.date-board {
+  min-width: 138px;
+
+  padding: 14px 16px;
+
+  border: 5px solid #ffffff;
+  border-radius: 15px;
+
+  background: #fff4c9;
+
+  box-shadow:
+    0 9px 0 rgba(8, 77, 125, 0.16);
+
+  text-align: center;
+
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  transform: rotate(2deg);
+
+  animation:
+    boardBounce 7.8s
+    ease 1s 1 both;
+}
+
+.date-drop.has-been-dragged .date-rope,
+.date-drop.has-been-dragged .date-board {
+  animation: none;
+}
+
+.date-drop.is-dragging .date-board {
+  cursor: grabbing;
+  transform:
+    rotate(0deg)
+    scale(1.025);
+}
+
+.date-drop.is-dragging .date-rope {
+  transition: none;
+}
+
+.date-board small {
+  display: block;
+
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.date-board strong {
+  display: block;
+
+  color: #dc6e55;
+
+  font-family:
+    var(--font-agbalumo),
+    cursive;
+
+  font-size: 26px;
+}
+
+.date-board span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@keyframes ropeStretch {
+  0%,
+  7% {
+    height: 54px;
+  }
+
+  31% {
+    height: calc(100svh - 225px);
+  }
+
+  36% {
+    height: calc(100svh - 260px);
+  }
+
+  41% {
+    height: calc(100svh - 232px);
+  }
+
+  46%,
+  62% {
+    height: calc(100svh - 245px);
+  }
+
+  75% {
+    height: 92px;
+  }
+
+  84%,
+  100% {
+    height: 54px;
+  }
+}
+
+@keyframes boardBounce {
+  0%,
+  7% {
+    transform:
+      rotate(2deg)
+      scaleY(1);
+  }
+
+  31% {
+    transform:
+      rotate(-7deg)
+      scaleY(0.84);
+  }
+
+  36% {
+    transform:
+      rotate(6deg)
+      scaleY(1.09);
+  }
+
+  41% {
+    transform:
+      rotate(-4deg)
+      scaleY(0.94);
+  }
+
+  46%,
+  62% {
+    transform:
+      rotate(2deg)
+      scaleY(1);
+  }
+
+  75% {
+    transform: rotate(-5deg);
+  }
+
+  84%,
+  100% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes panicPull {
+  0%,
+  8% {
+    transform: rotate(0);
+  }
+
+  17% {
+    transform:
+      translate(-3px, 3px)
+      rotate(-11deg);
+  }
+
+  24% {
+    transform:
+      translate(4px, -2px)
+      rotate(8deg);
+  }
+
+  31%,
+  62% {
+    transform:
+      translate(-5px, 5px)
+      rotate(-8deg);
+  }
+
+  68% {
+    transform:
+      translate(-10px, -7px)
+      rotate(-16deg);
+  }
+
+  76%,
+  100% {
+    transform:
+      translate(0)
+      rotate(0);
+  }
+}
+
+/* =========================================================
+   MUSIC
+   ========================================================= */
+
+.music-widget {
+  position: absolute;
+  z-index: 9;
+
+  bottom: 24px;
+  left: clamp(18px, 3vw, 42px);
+
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 230px;
+
+  padding: 9px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  border-radius: 18px;
+
+  background:
+    rgba(255, 255, 255, 0.43);
+
+  box-shadow:
+    0 12px 28px
+    rgba(15, 83, 130, 0.12);
+
+  backdrop-filter: blur(12px);
+}
+
+.music-widget button {
+  width: 39px;
+  height: 39px;
+
+  border: 0;
+  border-radius: 50%;
+
+  color: #ffffff;
+  background: #166fa8;
+}
+
+.music-widget small {
+  display: block;
+
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+.music-widget strong {
+  display: block;
+
+  max-width: 125px;
+
+  overflow: hidden;
+
+  font-size: 11px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.equalizer {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+
+  height: 18px;
+}
+
+.equalizer i {
+  display: block;
+
+  width: 3px;
+  height: 5px;
+
+  border-radius: 3px;
+
+  background: #166fa8;
+}
+
+.playing .equalizer i {
+  animation:
+    eq 0.65s
+    ease-in-out infinite alternate;
+}
+
+.playing .equalizer i:nth-child(2) {
+  animation-delay: -0.2s;
+}
+
+.playing .equalizer i:nth-child(3) {
+  animation-delay: -0.4s;
+}
+
+@keyframes eq {
+  to {
+    height: 18px;
+  }
+}
+
+/* =========================================================
+   CAPYBARA CURSOR
+   ========================================================= */
+
+.capy-custom-cursor {
+  position: fixed;
+  z-index: 9999;
+
+  top: 0;
+  left: 0;
+
+  width: 54px;
+  height: 54px;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translate3d(-100px, -100px, 0);
+
+  transform-origin: center;
+
+  transition:
+    opacity 0.18s ease,
+    width 0.15s ease,
+    height 0.15s ease;
+
+  will-change: transform;
+}
+
+.capy-custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.capy-custom-cursor img {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(
+      0 4px 3px
+      rgba(7, 61, 102, 0.2)
+    );
+
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.capy-pointer {
+  opacity: 0;
+}
+
+.capy-custom-cursor.is-pointer {
+  width: 62px;
+  height: 62px;
+}
+
+.capy-custom-cursor.is-pointer .capy-normal {
+  opacity: 0;
+}
+
+.capy-custom-cursor.is-pointer .capy-pointer {
+  opacity: 1;
+}
+
+.capy-custom-cursor.is-clicking img {
+  transform:
+    scale(0.82)
+    rotate(-8deg);
+}
+
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  [role="button"] {
+    cursor: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .capy-custom-cursor {
+    display: none;
+  }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    align-content: start;
+
+    min-height: 920px;
+
+    padding-top: 100px;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+
+    transform: translateY(-16px);
+  }
+
+  .stage {
+    height: 82px;
+
+    margin: auto;
+
+    text-align: center;
+  }
+
+  .stage span {
+    justify-content: center;
+
+    font-size:
+      clamp(34px, 9vw, 58px);
+  }
+
+  .name-stack {
+    height: 108px;
+
+    text-align: center;
+  }
+
+  .name-stack h1 {
+    font-size:
+      clamp(42px, 10vw, 72px);
+
+    white-space: normal;
+  }
+
+  .countdown-card {
+    margin-inline: auto;
+  }
+
+  .invite-button {
+    display: block;
+
+    margin: auto;
+  }
+
+  .coming-soon {
+    display: block;
+
+    width: max-content;
+
+    margin: 13px auto;
+  }
+
+  .portrait-shell {
+    width: min(74vw, 470px);
+
+    margin: 25px auto 70px;
+  }
+
+  .date-drop {
+    right: 8px;
+  }
+
+  .music-widget {
+    position: fixed;
+
+    bottom: 14px;
+    left: 14px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 520px) {
+  .hero {
+    min-height: 980px;
+
+    padding-inline: 14px;
+  }
+
+  .topbar {
+    inset-inline: 16px;
+  }
+
+  .mini-mark {
+    display: none;
+  }
+
+  .countdown-card {
+    padding:
+      35px 8px
+      14px;
+
+    border-radius: 25px;
+  }
+
+  .mode-toggle {
+    top: -18px;
+    right: 6px;
+
+    padding: 8px 13px;
+
+    font-size: 10px;
+  }
+
+  .time-grid {
+    gap: 0;
+  }
+
+  .time-item {
+    min-height: 72px;
+  }
+
+  .time-cloud {
+    width: 123%;
+  }
+
+  .time-item strong {
+    font-size: 26px;
+  }
+
+  .time-item span {
+    margin-top: 5px;
+
+    font-size: 10px;
+  }
+
+  .countdown-card.is-progress {
+    padding:
+      37px 8px
+      14px;
+  }
+/* 
+  .progress-scene {
+    min-height: 155px;
+  } */
+
+  .speech {
+    top: 10px;
+    left: 16%;
+
+    padding: 8px 10px;
+
+    font-size: 9px;
+  }
+
+  .game-track {
+    height: 90px;
+  }
+
+  .game-progress-header {
+    font-size: 7px;
+  }
+
+  .game-progress-header strong {
+    font-size: 9px;
+  }
+
+  .student-runner {
+    width: 86px;
+    height: 78px;
+  }
+
+  .finish-line {
+    right: 0;
+
+    width: 38px;
+
+    font-size: 23px;
+  }
+
+  .game-progress-footer {
+    font-size: 7px;
+  }
+
+  .portrait-shell {
+    width: 92vw;
+  }
+
+  .date-board {
+    min-width: 104px;
+
+    padding: 10px;
+  }
+
+  .date-board strong {
+    font-size: 21px;
+  }
+
+  .date-drop {
+    opacity: 0.92;
+  }
+
+  .date-character {
+    right: 36px;
+
+    width: 70px;
+    height: 70px;
+  }
+
+  .music-widget {
+    min-width: 205px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .stage #textA {
+    opacity: 1 !important;
+
+    filter: none !important;
+  }
+
+  .stage #textB {
+    display: none;
+  }
+
+  .portrait-shell {
+    transform: none;
+  }
+
+  .progress-fill,
+  .student-runner {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,256 @@
+.album-section {
+  position: relative;
+  min-height: 100svh;
+  padding: clamp(70px, 8vw, 110px) clamp(20px, 5vw, 72px);
+  overflow: hidden;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #fff7d8, #f9dfe4 48%, #bfeaf4);
+}
+
+.album-section::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0.25;
+  background-image: radial-gradient(#fff 1.3px, transparent 1.3px);
+  background-size: 25px 25px;
+  pointer-events: none;
+}
+
+.album-heading,
+.album-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.album-heading {
+  width: min(1050px, 100%);
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.album-heading h2 {
+  margin: 0;
+  color: #126da7;
+  font: clamp(48px, 6vw, 76px)/1 var(--font-agbalumo, cursive);
+  text-shadow: 0 4px 0 rgba(255, 255, 255, 0.82);
+}
+
+.album-heading p {
+  margin: 13px auto 0;
+  color: #315e7b;
+  font-weight: 700;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 38px);
+  width: min(1120px, 100%);
+  margin: auto;
+}
+
+.polaroid {
+  --polaroid-rotate: -2deg;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 13px;
+  padding: 12px 12px 19px;
+  border: 0;
+  border-radius: 5px;
+  color: #315e7b;
+  background: #fffdf7;
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.9) inset,
+    0 12px 26px rgba(74, 87, 98, 0.18);
+  cursor: pointer;
+  transform: rotate(var(--polaroid-rotate));
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease;
+}
+
+.polaroid:nth-child(2n) {
+  --polaroid-rotate: 2.2deg;
+}
+
+.polaroid:nth-child(3n) {
+  --polaroid-rotate: -1deg;
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+  z-index: 2;
+  outline: none;
+  box-shadow: 0 20px 38px rgba(44, 86, 111, 0.24);
+  transform: translateY(-8px) rotate(0deg) scale(1.025);
+}
+
+.polaroid-photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #d9edf2;
+}
+
+.polaroid-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 420ms ease;
+}
+
+.polaroid:hover img {
+  transform: scale(1.045);
+}
+
+.polaroid-caption {
+  min-height: 42px;
+  font: 700 14px/1.45 var(--font-shantell, cursive);
+  text-align: left;
+}
+
+.polaroid > i {
+  position: absolute;
+  right: 14px;
+  bottom: 9px;
+  color: #ef6b73;
+  font-size: 18px;
+  font-style: normal;
+}
+
+.album-lightbox {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+
+  background: rgba(7, 42, 67, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+.album-lightbox-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: max-content;
+  max-width: min(900px, calc(100vw - 180px));
+  max-height: calc(100vh - 60px);
+
+  margin: 0;
+  padding: 16px 16px 22px;
+
+  border-radius: 7px;
+
+  background: #fffdf7;
+
+  box-shadow:
+    0 30px 80px
+    rgba(0, 0, 0, 0.34);
+
+  transform: translate(-50%, -50%);
+}
+
+.album-lightbox-card img {
+  display: block;
+
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+
+  object-fit: contain;
+
+  background: #e5f2f5;
+}
+
+.album-lightbox-card figcaption {
+  padding: 17px 8px 0;
+
+  color: #315e7b;
+
+  font:
+    700 clamp(14px, 2vw, 18px) / 1.4
+    var(--font-shantell, cursive);
+
+  text-align: center;
+}
+
+.album-lightbox-close,
+.album-lightbox-arrow {
+  display: grid;
+  place-items: center;
+
+  border: 2px solid rgba(255, 255, 255, 0.74);
+
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+}
+
+.album-lightbox-close {
+  position: absolute;
+  z-index: 3;
+
+  top: 20px;
+  right: 20px;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+
+  font-size: 30px;
+}
+
+.album-lightbox-arrow {
+  position: absolute;
+  z-index: 3;
+
+  top: 50%;
+
+  width: clamp(42px, 5vw, 58px);
+  height: clamp(54px, 7vw, 76px);
+
+  border-radius: 999px;
+
+  font-size: clamp(35px, 5vw, 52px);
+
+  transform: translateY(-50%);
+}
+
+.album-lightbox-prev {
+  left: clamp(14px, 3vw, 48px);
+}
+
+.album-lightbox-next {
+  right: clamp(14px, 3vw, 48px);
+}
+
+.album-lightbox-arrow:hover {
+  background: rgba(255, 255, 255, 0.25);
+
+  transform:
+    translateY(-50%)
+    scale(1.08);
+}
+
+@media (max-width: 560px) {
+  .album-lightbox-card {
+    max-width: calc(100vw - 92px);
+  }
+
+  .album-lightbox-prev {
+    left: 5px;
+  }
+
+  .album-lightbox-next {
+    right: 5px;
+  }
+}
