@@ -203,11 +203,11 @@ export default function Hero() {
     )
   `;
 
-  /* Bong bóng bám theo nhân vật nhưng tự lùi sang trái khi gần đích. */
+  /* Đuôi bong bóng bám vào phần đầu của nhân vật. */
   const speechPosition = `
     clamp(
       8px,
-      calc(${displayedProgress}% - 80px),
+      calc(${displayedProgress}% - 25px),
       calc(100% - 210px)
     )
   `;
@@ -561,7 +561,9 @@ export default function Hero() {
               <div className="progress-scene">
                 {showSpeech && (
                   <div
-                    className="speech"
+                    className={`speech ${
+                      displayedProgress >= 70 ? "is-near-finish" : ""
+                    }`}
                     role="status"
                     style={{ left: speechPosition }}
                   >

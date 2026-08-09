@@ -64,7 +64,7 @@ export default function InvitationLetter() {
             <strong>THÔNG TIN LỄ TỐT NGHIỆP</strong>
 
             <p>
-              <b>Thời gian:</b> 08:00 · Thứ Bảy, ngày{" "}
+              <b>Thời gian:</b> 09:00 · Thứ Bảy, ngày{" "}
               <span className="letter-date">15/08/2026</span>
             </p>
 

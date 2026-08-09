@@ -700,6 +700,11 @@
     skew(10deg);
 }
 
+.speech.is-near-finish::before {
+  right: 22px;
+  left: auto;
+}
+
 .speech::after {
   content: "‼";
 
