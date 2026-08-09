@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Agbalumo&family=Shantell+Sans:ital,wght@0,600;0,700;1,600&display=swap");
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+:root {
+  --ink: #073d66;
+  --cream: #fff8e9;
+  --gold: #ffc928;
+  --blue: #69c8ec;
+  --font-agbalumo: "Agbalumo";
+  --font-shantell: "Shantell Sans";
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  color: var(--ink);
+  background: #88dcf1;
+  font-family: var(--font-shantell), cursive;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+

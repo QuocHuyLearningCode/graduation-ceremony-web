@@ -8,7 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
-import "../../index.css";
+import "./Hero.css";
 import CapyCursor from "../../components/CapyCursor";
 
 const GRADUATION = new Date("2026-08-15T08:00:00+07:00").getTime();
@@ -200,6 +200,15 @@ export default function Hero() {
       7px,
       calc(${displayedProgress}% - 55px),
       calc(100% - 102px)
+    )
+  `;
+
+  /* Đuôi bong bóng bám vào phần đầu của nhân vật. */
+  const speechPosition = `
+    clamp(
+      8px,
+      calc(${displayedProgress}% - 25px),
+      calc(100% - 210px)
     )
   `;
 
@@ -417,6 +426,15 @@ export default function Hero() {
         <div className="cloud cloud-two" />
         <div className="cloud cloud-three" />
 
+        <div className="graduation-particles" aria-hidden="true">
+          <span>🎓</span>
+          <span>💯</span>
+          <span>🎓</span>
+          <span>💯</span>
+          <span>🎓</span>
+          <span>💯</span>
+        </div>
+
         <header className="topbar">
           <span className="mini-mark">Class of 2026</span>
 
@@ -542,7 +560,13 @@ export default function Hero() {
             ) : (
               <div className="progress-scene">
                 {showSpeech && (
-                  <div className="speech" role="status">
+                  <div
+                    className={`speech ${
+                      displayedProgress >= 70 ? "is-near-finish" : ""
+                    }`}
+                    role="status"
+                    style={{ left: speechPosition }}
+                  >
                     <span className="speech-action">RÁNG LÊN!</span>
                     Còn <strong>{remaining.days} ngày</strong> nữa thôi!
                   </div>

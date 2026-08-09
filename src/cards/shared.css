@@ -1,0 +1,50 @@
+.section-pad {
+  position: relative;
+  padding: 110px clamp(18px, 6vw, 92px);
+  overflow: hidden;
+}
+.section-heading {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto 58px;
+  text-align: center;
+}
+.section-heading > span {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #fff;
+  background: #126da7;
+  box-shadow: 0 5px 0 rgba(7, 61, 102, 0.14);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+.section-heading h2 {
+  margin: 20px 0 12px;
+  color: #fff;
+  font: 400 clamp(50px, 7vw, 90px) / 0.95 var(--font-agbalumo);
+  text-shadow: 0 6px 0 rgba(23, 103, 154, 0.15);
+}
+.section-heading h2 em {
+  color: #ffc928;
+  font-style: normal;
+  -webkit-text-stroke: 1px #ad6c00;
+  paint-order: stroke fill;
+}
+.section-heading p {
+  max-width: 580px;
+  margin: auto;
+  color: rgba(7, 61, 102, 0.74);
+  line-height: 1.8;
+}
+.section-heading.light p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 560px) {
+  .section-pad {
+    padding: 80px 13px;
+  }
+}

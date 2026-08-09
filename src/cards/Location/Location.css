@@ -1,0 +1,130 @@
+.location-section {
+  background: linear-gradient(145deg, #d9faf4, #8bdce9);
+}
+.location-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  width: min(1120px, 100%);
+  margin: auto;
+}
+.venue-photo {
+  position: relative;
+  min-height: 630px;
+  overflow: hidden;
+  border: 12px solid #fff;
+  border-radius: 38px;
+  box-shadow: 0 25px 55px rgba(8, 82, 127, 0.2);
+}
+.venue-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+  transition: transform 0.6s;
+}
+.venue-photo:hover img {
+  transform: scale(1.05);
+}
+.venue-photo span {
+  position: absolute;
+  left: 25px;
+  bottom: 25px;
+  padding: 12px 17px;
+  border-radius: 999px;
+  color: #fff;
+  background: #126da7;
+  box-shadow: 0 6px 0 #0b5687;
+  font-size: 11px;
+  font-weight: 800;
+}
+.location-info {
+  position: relative;
+  padding: 43px 38px;
+  border: 4px solid #fff;
+  border-radius: 35px;
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 0 0 3px rgba(18, 109, 167, 0.12),
+    0 25px 50px rgba(8, 82, 127, 0.15);
+}
+.map-pin {
+  position: absolute;
+  right: 28px;
+  top: -25px;
+  color: #e46769;
+  font-size: 45px;
+  filter: drop-shadow(0 4px 0 #fff);
+}
+.location-info > small {
+  letter-spacing: 0.16em;
+  font-weight: 800;
+}
+.location-info > h3 {
+  margin: 17px 0;
+  color: #126da7;
+  font: 39px/1.05 var(--font-agbalumo);
+}
+.location-info > p {
+  line-height: 1.8;
+  font-size: 12px;
+}
+.parking-note,
+.meeting-note {
+  margin-top: 22px;
+  padding: 18px;
+  border: 3px dashed rgba(18, 109, 167, 0.3);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.parking-note strong,
+.meeting-note strong {
+  color: #e46769;
+}
+.parking-note p,
+.meeting-note p {
+  margin: 7px 0 0;
+  line-height: 1.6;
+  font-size: 11px;
+}
+.direction-button {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding: 16px 19px;
+  border-radius: 15px;
+  color: #fff;
+  background: #126da7;
+  box-shadow: 0 7px 0 #0b5687;
+  text-decoration: none;
+  font-weight: 800;
+}
+.direction-button:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 900px) {
+  .location-layout {
+    grid-template-columns: 1fr;
+  }
+  .venue-photo {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 560px) {
+  .location-info {
+    padding: 36px 22px;
+  }
+  .venue-photo {
+    min-height: 430px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue-photo img {
+    transition: none;
+  }
+}

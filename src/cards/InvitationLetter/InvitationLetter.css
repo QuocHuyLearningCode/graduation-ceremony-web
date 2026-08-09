@@ -39,7 +39,7 @@
   padding: 0;
   perspective: 1400px;
 
-  height: auto;
+  height: 280px;
 
   /* Chừa khoảng trống khi tự cuộn lên (scrollIntoView) để không bị
      header/thanh cố định (nếu có) che mất phần trên phong bì */
@@ -81,7 +81,8 @@
 }
 
 .envelope-front {
-  bottom: 0;
+  top: 120px;
+  bottom: auto;
   height: 160px;
   border-radius: 0 0 18px 18px;
   background: linear-gradient(165deg, #ffeecb 0%, #f6cd90 100%);
@@ -139,6 +140,7 @@
   left: 0;
   right: 0;
   margin-inline: auto;
+  box-sizing: border-box;
   transform: scale(0.94);
   transform-origin: center top;
   width: 92%;
@@ -229,6 +231,7 @@
   left: 0;
   right: 0;
   bottom: -34px;
+  width: 100%;
   z-index: 2;
   text-align: center;
   font-size: 11px;
@@ -236,13 +239,15 @@
   color: #126da7;
   font-weight: 700;
   white-space: nowrap;
+  transform: none;
 }
 
 /* --- Trạng thái mở: phong bì cao lên, thư trượt xuống lộ ra,
        nắp thư lật ngược ra sau, không đụng vào heading phía trên --- */
 .envelope.open {
   margin-top: 40px;
-  padding-bottom: 700px;
+  height: auto;
+  padding: 70px 0 55px;
 }
 
 .envelope.open .envelope-flap {
@@ -268,10 +273,11 @@
 /* Giấy thư cao tự nhiên theo nội dung, không giới hạn max-height
    nên không hiện thanh cuộn nữa */
 .envelope.open .letter {
-  top: 70px;
-  left: 0;
-  right: 0;
-  margin-inline: auto;
+  position: relative;
+  top: auto;
+  left: 50%;
+  right: auto;
+  margin-inline: 0;
 
   width: min(700px, 92vw);
   height: auto;
@@ -287,15 +293,58 @@
   pointer-events: auto;
   z-index: 5;
 
-  transform: scale(1);
+  transform: translateX(-50%) scale(1);
 }
 
 .envelope.open .open-hint {
+  left: 0;
+  right: 0;
   bottom: 5px;
+  transform: none;
 }
 
 @media (max-width: 480px) {
+  .invitation-section {
+    gap: 28px;
+    padding-inline: 12px;
+  }
+
   .envelope {
-    width: 92vw;
+    width: 100%;
+  }
+
+  .envelope.open {
+    margin-top: 20px;
+    padding-top: 58px;
+    padding-bottom: 50px;
+  }
+
+  .envelope.open .letter {
+    width: calc(100vw - 24px);
+    max-width: 100%;
+    padding: 25px 18px;
+    left: 50%;
+    right: auto;
+    margin-inline: 0;
+    transform: translateX(-50%);
+  }
+
+  .letter h3 {
+    font-size: 24px;
+  }
+
+  .letter p {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .letter-info {
+    margin: 13px 0;
+    padding: 13px 12px;
+  }
+
+  .signature {
+    margin-top: 16px;
+    font-size: 21px;
   }
 }

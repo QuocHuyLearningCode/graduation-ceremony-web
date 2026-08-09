@@ -1,63 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Agbalumo&family=Shantell+Sans:ital,wght@0,600;0,700;1,600&display=swap");
-
-/* =========================================================
-   GLOBAL
-   ========================================================= */
-
-:root {
-  --ink: #073d66;
-  --cream: #fff8e9;
-  --gold: #ffc928;
-  --blue: #69c8ec;
-  --font-agbalumo: "Agbalumo";
-  --font-shantell: "Shantell Sans";
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  min-height: 100%;
-  margin: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  overflow-x: hidden;
-  color: var(--ink);
-  background: #88dcf1;
-  font-family: var(--font-shantell), cursive;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-.filter-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
 /* =========================================================
    HERO
    ========================================================= */
@@ -229,6 +169,94 @@ img {
 @keyframes cloudFloat {
   to {
     translate: 22px -10px;
+  }
+}
+
+/* =========================================================
+   FLOATING GRADUATION PARTICLES
+   ========================================================= */
+
+.graduation-particles {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.graduation-particles span {
+  position: absolute;
+  display: block;
+  opacity: 0.3;
+  font-size: clamp(25px, 3vw, 45px);
+  filter: drop-shadow(0 6px 5px rgba(7, 61, 102, 0.16));
+  animation: graduationParticleFloat var(--float-duration, 8s) ease-in-out
+    var(--float-delay, 0s) infinite alternate;
+  will-change: transform;
+}
+
+.graduation-particles span:nth-child(1) {
+  top: 15%;
+  left: 4%;
+  --float-duration: 7.5s;
+  --float-delay: -2s;
+  --float-rotate: -14deg;
+}
+
+.graduation-particles span:nth-child(2) {
+  top: 8%;
+  left: 46%;
+  --float-duration: 9s;
+  --float-delay: -5s;
+  --float-rotate: 10deg;
+}
+
+.graduation-particles span:nth-child(3) {
+  top: 42%;
+  right: 3%;
+  --float-duration: 6.8s;
+  --float-delay: -1s;
+  --float-rotate: 16deg;
+}
+
+.graduation-particles span:nth-child(4) {
+  right: 43%;
+  bottom: 9%;
+  --float-duration: 8.5s;
+  --float-delay: -4s;
+  --float-rotate: -9deg;
+}
+
+.graduation-particles span:nth-child(5) {
+  bottom: 17%;
+  left: 2%;
+  --float-duration: 7.2s;
+  --float-delay: -3s;
+  --float-rotate: 12deg;
+}
+
+.graduation-particles span:nth-child(6) {
+  top: 31%;
+  left: 38%;
+  --float-duration: 10s;
+  --float-delay: -7s;
+  --float-rotate: -16deg;
+}
+
+@keyframes graduationParticleFloat {
+  0% {
+    transform: translate3d(0, 12px, 0) rotate(var(--float-rotate, 0deg))
+      scale(0.92);
+  }
+
+  50% {
+    transform: translate3d(14px, -14px, 0)
+      rotate(calc(var(--float-rotate, 0deg) + 9deg)) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(-9px, -30px, 0)
+      rotate(calc(var(--float-rotate, 0deg) - 7deg)) scale(0.96);
   }
 }
 
@@ -618,7 +646,6 @@ img {
   z-index: 30;
 
   top: 10px;
-  left: 15%;
 
   display: flex;
   align-items: center;
@@ -640,7 +667,12 @@ img {
 
   font-size: 11px;
 
+  width: max-content;
+  max-width: calc(100% - 16px);
+
   transform: rotate(-2deg);
+
+  transition: left 1.25s cubic-bezier(0.22, 0.85, 0.25, 1);
 
   animation:
     speechPop 3.8s
@@ -666,6 +698,11 @@ img {
   transform:
     rotate(42deg)
     skew(10deg);
+}
+
+.speech.is-near-finish::before {
+  right: 22px;
+  left: auto;
 }
 
 .speech::after {
@@ -1624,104 +1661,6 @@ img {
 }
 
 /* =========================================================
-   CAPYBARA CURSOR
-   ========================================================= */
-
-.capy-custom-cursor {
-  position: fixed;
-  z-index: 9999;
-
-  top: 0;
-  left: 0;
-
-  width: 54px;
-  height: 54px;
-
-  opacity: 0;
-
-  pointer-events: none;
-
-  transform:
-    translate3d(-100px, -100px, 0);
-
-  transform-origin: center;
-
-  transition:
-    opacity 0.18s ease,
-    width 0.15s ease,
-    height 0.15s ease;
-
-  will-change: transform;
-}
-
-.capy-custom-cursor.is-visible {
-  opacity: 1;
-}
-
-.capy-custom-cursor img {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-
-  filter:
-    drop-shadow(
-      0 4px 3px
-      rgba(7, 61, 102, 0.2)
-    );
-
-  transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
-}
-
-.capy-pointer {
-  opacity: 0;
-}
-
-.capy-custom-cursor.is-pointer {
-  width: 62px;
-  height: 62px;
-}
-
-.capy-custom-cursor.is-pointer .capy-normal {
-  opacity: 0;
-}
-
-.capy-custom-cursor.is-pointer .capy-pointer {
-  opacity: 1;
-}
-
-.capy-custom-cursor.is-clicking img {
-  transform:
-    scale(0.82)
-    rotate(-8deg);
-}
-
-@media (pointer: fine) {
-  body,
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  label,
-  [role="button"] {
-    cursor: none;
-  }
-}
-
-@media (pointer: coarse) {
-  .capy-custom-cursor {
-    display: none;
-  }
-}
-
-/* =========================================================
    TABLET
    ========================================================= */
 
@@ -1794,7 +1733,7 @@ img {
   }
 
   .date-drop {
-    right: 8px;
+    display: none;
   }
 
   .music-widget {
@@ -1875,7 +1814,6 @@ img {
 
   .speech {
     top: 10px;
-    left: 16%;
 
     padding: 8px 10px;
 

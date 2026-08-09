@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import "../shared.css";
+import "./InvitationLetter.global.css";
 import "./InvitationLetter.css";
 
 export default function InvitationLetter() {
@@ -62,13 +64,13 @@ export default function InvitationLetter() {
             <strong>THÔNG TIN LỄ TỐT NGHIỆP</strong>
 
             <p>
-              <b>Thời gian:</b> 08:00 · Thứ Bảy, ngày{" "}
+              <b>Thời gian:</b> 09:00 · Thứ Bảy, ngày{" "}
               <span className="letter-date">15/08/2026</span>
             </p>
 
             <p>
-              <b>Địa điểm:</b> Hội trường Trường Chính trị tỉnh Đắk Lắk (Cơ sở
-              2)
+              <b>Địa điểm:</b> Hội trường A, Trường Chính trị tỉnh Đắk Lắk (cơ
+              sở 2), phường Phú Yên, tỉnh Đắk Lắk
             </p>
           </div>
 

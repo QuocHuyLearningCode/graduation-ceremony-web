@@ -6,8 +6,6 @@ import Guestbook from "./cards/Guestbook/Guestbook";
 import Location from "./cards/Location/Location";
 import Ending from "./cards/Ending/Ending";
 
-import "./components/sections.css";
-
 export default function App() {
   return (
     <>

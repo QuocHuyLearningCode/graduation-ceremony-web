@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import "./CapyCursor.css";
 
 export default function CapyCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
