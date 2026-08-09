@@ -1,0 +1,119 @@
+.ending-section {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+.ending-photo,
+.ending-overlay {
+  position: absolute;
+  inset: 0;
+}
+.ending-photo {
+  background-position: center 28%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.02);
+}
+.ending-overlay {
+  background:
+    linear-gradient(90deg, rgba(3, 35, 57, 0.86), rgba(3, 35, 57, 0.28)),
+    linear-gradient(0deg, rgba(3, 35, 57, 0.5), transparent);
+}
+.ending-copy {
+  position: relative;
+  z-index: 2;
+  width: min(1100px, calc(100% - 40px));
+}
+.ending-copy > span {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+.ending-copy h2 {
+  max-width: 820px;
+  margin: 24px 0;
+  color: #fff;
+  font: clamp(47px, 7vw, 90px) / 1 var(--font-agbalumo);
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+}
+.ending-copy p {
+  font-size: 14px;
+}
+.ending-signature {
+  display: block;
+  margin: 28px 0;
+  color: #ffc928;
+  font: 37px var(--font-agbalumo);
+}
+.ending-copy button {
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 13px 20px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+.ending-copy button:hover {
+  color: #073d66;
+  background: #fff;
+}
+.flying-caps i {
+  position: absolute;
+  z-index: 3;
+  font-style: normal;
+  animation: capFly 7s ease-in-out infinite;
+}
+.flying-caps i:nth-child(1) {
+  left: 10%;
+  top: 20%;
+  font-size: 35px;
+}
+.flying-caps i:nth-child(2) {
+  right: 12%;
+  top: 16%;
+  font-size: 25px;
+  animation-delay: -2s;
+}
+.flying-caps i:nth-child(3) {
+  right: 20%;
+  bottom: 15%;
+  font-size: 31px;
+  animation-delay: -4s;
+}
+.flying-caps i:nth-child(4) {
+  left: 42%;
+  top: 10%;
+  font-size: 38px;
+  color: #ffc928;
+}
+@keyframes capFly {
+  50% {
+    transform: translate(20px, -30px) rotate(20deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .ending-overlay {
+    background: linear-gradient(
+      0deg,
+      rgba(3, 35, 57, 0.9),
+      rgba(3, 35, 57, 0.18)
+    );
+  }
+  .ending-copy {
+    align-self: end;
+    padding-bottom: 80px;
+  }
+  .ending-copy h2 {
+    font-size: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flying-caps i {
+    animation: none;
+  }
+}

@@ -1,3 +1,4 @@
+import "./Ending.global.css";
 import "./Ending.css";
 
 export default function Ending() {

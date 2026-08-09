@@ -1,4 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
+import "../shared.css";
+import "./Guestbook.css";
 
 import type { Wish } from "../../types";
 import { supabase } from "../../lib/supabase";

@@ -1,63 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Agbalumo&family=Shantell+Sans:ital,wght@0,600;0,700;1,600&display=swap");
-
-/* =========================================================
-   GLOBAL
-   ========================================================= */
-
-:root {
-  --ink: #073d66;
-  --cream: #fff8e9;
-  --gold: #ffc928;
-  --blue: #69c8ec;
-  --font-agbalumo: "Agbalumo";
-  --font-shantell: "Shantell Sans";
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  min-height: 100%;
-  margin: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  overflow-x: hidden;
-  color: var(--ink);
-  background: #88dcf1;
-  font-family: var(--font-shantell), cursive;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-.filter-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
 /* =========================================================
    HERO
    ========================================================= */
@@ -1624,104 +1564,6 @@ img {
 }
 
 /* =========================================================
-   CAPYBARA CURSOR
-   ========================================================= */
-
-.capy-custom-cursor {
-  position: fixed;
-  z-index: 9999;
-
-  top: 0;
-  left: 0;
-
-  width: 54px;
-  height: 54px;
-
-  opacity: 0;
-
-  pointer-events: none;
-
-  transform:
-    translate3d(-100px, -100px, 0);
-
-  transform-origin: center;
-
-  transition:
-    opacity 0.18s ease,
-    width 0.15s ease,
-    height 0.15s ease;
-
-  will-change: transform;
-}
-
-.capy-custom-cursor.is-visible {
-  opacity: 1;
-}
-
-.capy-custom-cursor img {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-
-  filter:
-    drop-shadow(
-      0 4px 3px
-      rgba(7, 61, 102, 0.2)
-    );
-
-  transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
-}
-
-.capy-pointer {
-  opacity: 0;
-}
-
-.capy-custom-cursor.is-pointer {
-  width: 62px;
-  height: 62px;
-}
-
-.capy-custom-cursor.is-pointer .capy-normal {
-  opacity: 0;
-}
-
-.capy-custom-cursor.is-pointer .capy-pointer {
-  opacity: 1;
-}
-
-.capy-custom-cursor.is-clicking img {
-  transform:
-    scale(0.82)
-    rotate(-8deg);
-}
-
-@media (pointer: fine) {
-  body,
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  label,
-  [role="button"] {
-    cursor: none;
-  }
-}
-
-@media (pointer: coarse) {
-  .capy-custom-cursor {
-    display: none;
-  }
-}
-
-/* =========================================================
    TABLET
    ========================================================= */
 
@@ -1794,7 +1636,7 @@ img {
   }
 
   .date-drop {
-    right: 8px;
+    display: none;
   }
 
   .music-widget {

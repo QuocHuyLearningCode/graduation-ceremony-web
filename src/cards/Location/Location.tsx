@@ -1,7 +1,10 @@
-const mapUrl =
-  "https://maps.google.com/maps?q=H%E1%BB%99i%20tr%C6%B0%E1%BB%9Dng%20Tr%C6%B0%E1%BB%9Dng%20Ch%C3%ADnh%20tr%E1%BB%8B%20t%E1%BB%89nh%20%C4%90%E1%BA%AFk%20L%E1%BA%AFk%20C%C6%A1%20s%E1%BB%9F%202&z=16&output=embed";
+import "../shared.css";
+import "./Location.css";
 
-const directionsUrl = "https://maps.app.goo.gl/8RAB4LUoHzCkWWQL8";
+const mapUrl =
+  "https://maps.google.com/maps?q=H%E1%BB%99i%20tr%C6%B0%E1%BB%9Dng%20A%2C%20Tr%C6%B0%E1%BB%9Dng%20Ch%C3%ADnh%20tr%E1%BB%8B%20t%E1%BB%89nh%20%C4%90%E1%BA%AFk%20L%E1%BA%AFk%20%28c%C6%A1%20s%E1%BB%9F%202%29%2C%20ph%C6%B0%E1%BB%9Dng%20Ph%C3%BA%20Y%C3%AAn%2C%20t%E1%BB%89nh%20%C4%90%E1%BA%AFk%20L%E1%BA%AFk&z=17&output=embed";
+
+const directionsUrl = "https://maps.app.goo.gl/xT5oXyBrm1sQFRTS8";
 
 export default function Location() {
   return (
@@ -16,7 +19,7 @@ export default function Location() {
         <div className="venue-photo">
           <iframe
             src={mapUrl}
-            title="Hội trường Trường Chính trị tỉnh Đắk Lắk (Cơ sở 2)"
+            title="Hội trường A, Trường Chính trị tỉnh Đắk Lắk (cơ sở 2)"
             width="100%"
             height="100%"
             frameBorder="0"
@@ -31,8 +34,8 @@ export default function Location() {
         <div className="location-info">
           <span className="map-pin">♥</span>
           <small>HỘI TRƯỜNG</small>
-          <h3>Trường Chính trị Tỉnh Đắk Lắk (Cơ sở 2)</h3>
-          <p>01 Nguyễn Lương Bằng, Tân Lập, Đắk Lắk</p>
+          <h3>Hội trường A, Trường Chính trị tỉnh Đắk Lắk (cơ sở 2)</h3>
+          <p>Phường Phú Yên, tỉnh Đắk Lắk</p>
           <div className="parking-note">
             <strong>Vị trí gửi xe</strong>
             <p>Đi vào cổng chính, rẽ phải.</p>

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import "../shared.css";
+import "./MemoryAlbum.global.css";
 import "./MemoryAlbum.css";
 
 type AlbumPhoto = {

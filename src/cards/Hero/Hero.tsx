@@ -8,7 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
-import "../../index.css";
+import "./Hero.css";
 import CapyCursor from "../../components/CapyCursor";
 
 const GRADUATION = new Date("2026-08-15T08:00:00+07:00").getTime();

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import "../shared.css";
+import "./InvitationLetter.global.css";
 import "./InvitationLetter.css";
 
 export default function InvitationLetter() {
@@ -67,8 +69,8 @@ export default function InvitationLetter() {
             </p>
 
             <p>
-              <b>Địa điểm:</b> Hội trường Trường Chính trị tỉnh Đắk Lắk (Cơ sở
-              2)
+              <b>Địa điểm:</b> Hội trường A, Trường Chính trị tỉnh Đắk Lắk (cơ
+              sở 2), phường Phú Yên, tỉnh Đắk Lắk
             </p>
           </div>
 

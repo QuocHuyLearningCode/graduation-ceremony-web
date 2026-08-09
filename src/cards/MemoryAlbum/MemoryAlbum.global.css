@@ -1,0 +1,179 @@
+.memory-section {
+  background: linear-gradient(145deg, #d9faf4, #94e2ed 55%, #73c8e7);
+}
+.memory-section:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background-image: radial-gradient(#fff 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+.scrapbook {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 34px 24px;
+  width: min(1150px, 100%);
+  margin: auto;
+  padding: 25px;
+}
+.scrapbook:before,
+.scrapbook:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  filter: blur(1px);
+}
+.scrapbook:before {
+  width: 240px;
+  height: 240px;
+  left: -80px;
+  top: 10%;
+}
+.scrapbook:after {
+  width: 310px;
+  height: 310px;
+  right: -140px;
+  bottom: 5%;
+}
+.polaroid {
+  position: relative;
+  z-index: 1;
+  padding: 12px 12px 38px;
+  border: 0;
+  background: #fff;
+  box-shadow: 0 15px 28px rgba(9, 80, 128, 0.18);
+  cursor: pointer;
+  transition:
+    transform 0.28s,
+    box-shadow 0.28s;
+}
+.polaroid:nth-child(odd) {
+  transform: rotate(-3deg);
+}
+.polaroid:nth-child(even) {
+  transform: rotate(2.5deg);
+}
+.polaroid:nth-child(3n) {
+  transform: rotate(-1deg) translateY(18px);
+}
+.polaroid:hover {
+  z-index: 5;
+  transform: rotate(0) translateY(-12px) scale(1.05);
+  box-shadow: 0 28px 50px rgba(9, 80, 128, 0.25);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center 28%;
+}
+.polaroid:nth-child(2n) img {
+  object-position: 58% 20%;
+  filter: saturate(0.85);
+}
+.polaroid:nth-child(3n) img {
+  object-position: 42% 42%;
+  filter: sepia(0.12);
+}
+.polaroid span {
+  display: block;
+  padding-top: 13px;
+  color: #315e7b;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.polaroid i {
+  position: absolute;
+  right: -10px;
+  top: -18px;
+  color: #f07175;
+  font: normal 28px var(--font-agbalumo);
+  text-shadow: 0 3px 0 #fff;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 28, 48, 0.88);
+  backdrop-filter: blur(14px);
+}
+.lightbox figure {
+  max-width: min(760px, 80vw);
+  margin: 0;
+  text-align: center;
+}
+.lightbox figure img {
+  max-width: 100%;
+  max-height: 76vh;
+  border: 12px solid #fff;
+  object-fit: contain;
+  box-shadow: 0 30px 70px #0008;
+}
+.lightbox figcaption {
+  margin-top: 15px;
+  color: #fff;
+}
+.lightbox-close,
+.lightbox-arrow {
+  position: absolute;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.lightbox-close {
+  right: 30px;
+  top: 20px;
+  font-size: 50px;
+}
+.lightbox-arrow {
+  top: 50%;
+  font-size: 70px;
+}
+.lightbox-arrow.prev {
+  left: 25px;
+}
+.lightbox-arrow.next {
+  right: 25px;
+}
+
+@media (max-width: 900px) {
+  .scrapbook {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .scrapbook {
+    gap: 25px 11px;
+    padding: 5px;
+  }
+  .polaroid {
+    padding: 8px 8px 30px;
+  }
+  .polaroid span {
+    font-size: 8px;
+  }
+  .lightbox-arrow {
+    font-size: 45px;
+  }
+  .lightbox-arrow.prev {
+    left: 5px;
+  }
+  .lightbox-arrow.next {
+    right: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid {
+    transition: none;
+  }
+}
