@@ -203,6 +203,15 @@ export default function Hero() {
     )
   `;
 
+  /* Bong bóng bám theo nhân vật nhưng tự lùi sang trái khi gần đích. */
+  const speechPosition = `
+    clamp(
+      8px,
+      calc(${displayedProgress}% - 80px),
+      calc(100% - 210px)
+    )
+  `;
+
   /* =========================
      DRAGGABLE DATE BOARD
      ========================= */
@@ -417,6 +426,15 @@ export default function Hero() {
         <div className="cloud cloud-two" />
         <div className="cloud cloud-three" />
 
+        <div className="graduation-particles" aria-hidden="true">
+          <span>🎓</span>
+          <span>💯</span>
+          <span>🎓</span>
+          <span>💯</span>
+          <span>🎓</span>
+          <span>💯</span>
+        </div>
+
         <header className="topbar">
           <span className="mini-mark">Class of 2026</span>
 
@@ -542,7 +560,11 @@ export default function Hero() {
             ) : (
               <div className="progress-scene">
                 {showSpeech && (
-                  <div className="speech" role="status">
+                  <div
+                    className="speech"
+                    role="status"
+                    style={{ left: speechPosition }}
+                  >
                     <span className="speech-action">RÁNG LÊN!</span>
                     Còn <strong>{remaining.days} ngày</strong> nữa thôi!
                   </div>

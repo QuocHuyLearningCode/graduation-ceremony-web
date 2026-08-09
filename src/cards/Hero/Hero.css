@@ -173,6 +173,94 @@
 }
 
 /* =========================================================
+   FLOATING GRADUATION PARTICLES
+   ========================================================= */
+
+.graduation-particles {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.graduation-particles span {
+  position: absolute;
+  display: block;
+  opacity: 0.3;
+  font-size: clamp(25px, 3vw, 45px);
+  filter: drop-shadow(0 6px 5px rgba(7, 61, 102, 0.16));
+  animation: graduationParticleFloat var(--float-duration, 8s) ease-in-out
+    var(--float-delay, 0s) infinite alternate;
+  will-change: transform;
+}
+
+.graduation-particles span:nth-child(1) {
+  top: 15%;
+  left: 4%;
+  --float-duration: 7.5s;
+  --float-delay: -2s;
+  --float-rotate: -14deg;
+}
+
+.graduation-particles span:nth-child(2) {
+  top: 8%;
+  left: 46%;
+  --float-duration: 9s;
+  --float-delay: -5s;
+  --float-rotate: 10deg;
+}
+
+.graduation-particles span:nth-child(3) {
+  top: 42%;
+  right: 3%;
+  --float-duration: 6.8s;
+  --float-delay: -1s;
+  --float-rotate: 16deg;
+}
+
+.graduation-particles span:nth-child(4) {
+  right: 43%;
+  bottom: 9%;
+  --float-duration: 8.5s;
+  --float-delay: -4s;
+  --float-rotate: -9deg;
+}
+
+.graduation-particles span:nth-child(5) {
+  bottom: 17%;
+  left: 2%;
+  --float-duration: 7.2s;
+  --float-delay: -3s;
+  --float-rotate: 12deg;
+}
+
+.graduation-particles span:nth-child(6) {
+  top: 31%;
+  left: 38%;
+  --float-duration: 10s;
+  --float-delay: -7s;
+  --float-rotate: -16deg;
+}
+
+@keyframes graduationParticleFloat {
+  0% {
+    transform: translate3d(0, 12px, 0) rotate(var(--float-rotate, 0deg))
+      scale(0.92);
+  }
+
+  50% {
+    transform: translate3d(14px, -14px, 0)
+      rotate(calc(var(--float-rotate, 0deg) + 9deg)) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(-9px, -30px, 0)
+      rotate(calc(var(--float-rotate, 0deg) - 7deg)) scale(0.96);
+  }
+}
+
+/* =========================================================
    TOP BAR
    ========================================================= */
 
@@ -558,7 +646,6 @@
   z-index: 30;
 
   top: 10px;
-  left: 15%;
 
   display: flex;
   align-items: center;
@@ -580,7 +667,12 @@
 
   font-size: 11px;
 
+  width: max-content;
+  max-width: calc(100% - 16px);
+
   transform: rotate(-2deg);
+
+  transition: left 1.25s cubic-bezier(0.22, 0.85, 0.25, 1);
 
   animation:
     speechPop 3.8s
@@ -1717,7 +1809,6 @@
 
   .speech {
     top: 10px;
-    left: 16%;
 
     padding: 8px 10px;
 

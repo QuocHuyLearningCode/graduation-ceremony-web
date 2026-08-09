@@ -275,9 +275,9 @@
 .envelope.open .letter {
   position: relative;
   top: auto;
-  left: 0;
-  right: 0;
-  margin-inline: auto;
+  left: 50%;
+  right: auto;
+  margin-inline: 0;
 
   width: min(700px, 92vw);
   height: auto;
@@ -293,7 +293,7 @@
   pointer-events: auto;
   z-index: 5;
 
-  transform: scale(1);
+  transform: translateX(-50%) scale(1);
 }
 
 .envelope.open .open-hint {
@@ -320,8 +320,13 @@
   }
 
   .envelope.open .letter {
-    width: 100%;
+    width: calc(100vw - 24px);
+    max-width: 100%;
     padding: 25px 18px;
+    left: 50%;
+    right: auto;
+    margin-inline: 0;
+    transform: translateX(-50%);
   }
 
   .letter h3 {
